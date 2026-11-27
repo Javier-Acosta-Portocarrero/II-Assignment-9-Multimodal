@@ -21,6 +21,7 @@ public class Recorder : MonoBehaviour
     {
         //En cada frame verificar si se ha pulsado la tecla para iniciar la recogida de audio desde el micrófono.
         if(Input.GetKeyDown(KeyCode.R)){
+            Debug.Log("Reproduciendo sonido del micrófono.");
             audioSource.Play();
         }
         //En cada frame verificar si el usuario ha decidido parar el micrófono
