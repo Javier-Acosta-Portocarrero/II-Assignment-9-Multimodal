@@ -53,6 +53,7 @@ public class FirstExerciseSphereObserver : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        Debug.Log("Reproduciendo audio guerrero.");
         audio.Play();
     }
 }
