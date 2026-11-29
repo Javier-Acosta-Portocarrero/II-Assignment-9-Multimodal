@@ -11,8 +11,17 @@ public class Recorder : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        // Obtener todos los micrófonos conectados, pues en mi ordenador hay uno no funcional
+        string[] microfonos = Microphone.devices;
         audioSource = GetComponent<AudioSource>();
-        audioSource.clip = Microphone.Start(null, true, 10, 44100);
+        if (microfonos.Length > 1)
+        {
+            audioSource.clip = Microphone.Start(microfonos[0], true, 10, 44100);  // El otro no me funciona
+        } 
+        else 
+        {
+            audioSource.clip = Microphone.Start(null, true, 10, 44100);
+        }
     }
 
 
